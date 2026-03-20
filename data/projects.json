@@ -1,0 +1,209 @@
+{
+  "version": "1.0",
+  "projects": [
+    {
+      "id": "atlas-planning",
+      "name": "Atlas Planning Tool",
+      "description": "Visual node-based project planning tool at gretorp.com/plan",
+      "status": "active",
+      "created": "2026-03-19",
+      "color": "#3a86ff",
+      "viewState": { "zoom": 1.0, "x": 0, "y": 0 },
+      "nodes": [
+        {
+          "id": "build-py",
+          "label": "build.py",
+          "type": "Script",
+          "status": "in-progress",
+          "notes": "Reads projects.json, generates self-contained HTML with vis.js, deploys via FTP to gretorp.com/plan",
+          "images": [],
+          "parent": null,
+          "x": 0, "y": 0,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "projects-json",
+          "label": "projects.json",
+          "type": "Config",
+          "status": "in-progress",
+          "notes": "Source of truth for all projects, nodes, edges. Lives in data/ directory.",
+          "images": [],
+          "parent": null,
+          "x": -250, "y": -150,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "plan-html",
+          "label": "plan.html",
+          "type": "UI",
+          "status": "in-progress",
+          "notes": "Generated self-contained HTML file with vis.js graph, galaxy background, editing UI. Deployed to gretorp.com/plan",
+          "images": [],
+          "parent": null,
+          "x": 250, "y": -150,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "ftp-deploy",
+          "label": "FTP Deploy",
+          "type": "External",
+          "status": "in-progress",
+          "notes": "curl -T to 132.148.177.245, deploys plan.html as /plan/index.html",
+          "images": [],
+          "parent": null,
+          "x": 400, "y": 100,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "skill-dir",
+          "label": "Skill SKILL.md",
+          "type": "Skill",
+          "status": "planned",
+          "notes": "/atlas-planning slash command — interviewer protocol for new projects, update workflow for existing ones",
+          "images": [],
+          "parent": null,
+          "x": -400, "y": 100,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "state-merge",
+          "label": "State Merge",
+          "type": "Service",
+          "status": "planned",
+          "notes": "Fetches live HTML from gretorp.com/plan, parses atlas-state div, merges browser edits with repo JSON by modifiedAt timestamp",
+          "images": [],
+          "parent": null,
+          "x": 0, "y": 250,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "vis-graph",
+          "label": "vis.js Graph",
+          "type": "UI",
+          "status": "in-progress",
+          "notes": "vis-network 9.1.9 — force-directed graph with galaxy theme, node types, status colors, bezier edges",
+          "images": [],
+          "parent": "plan-html",
+          "x": 200, "y": -50,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "galaxy-bg",
+          "label": "Galaxy Background",
+          "type": "UI",
+          "status": "in-progress",
+          "notes": "Starfield canvas (300 dim + 40 bright with glow halos) + nebula clusters around node groups",
+          "images": [],
+          "parent": "plan-html",
+          "x": 350, "y": -50,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "edit-ui",
+          "label": "Edit UI",
+          "type": "UI",
+          "status": "planned",
+          "notes": "Click node → status dropdown + notes side panel. Drag to reposition. localStorage auto-save.",
+          "images": [],
+          "parent": "plan-html",
+          "x": 275, "y": -200,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        }
+      ],
+      "edges": [
+        { "id": "e1", "from": "projects-json", "to": "build-py", "label": "reads", "type": "reads_from" },
+        { "id": "e2", "from": "build-py", "to": "plan-html", "label": "generates", "type": "writes_to" },
+        { "id": "e3", "from": "plan-html", "to": "ftp-deploy", "label": "uploads", "type": "sends_data" },
+        { "id": "e4", "from": "skill-dir", "to": "build-py", "label": "triggers", "type": "triggers" },
+        { "id": "e5", "from": "state-merge", "to": "projects-json", "label": "writes back", "type": "writes_to" },
+        { "id": "e6", "from": "ftp-deploy", "to": "state-merge", "label": "fetches live", "type": "reads_from" }
+      ]
+    },
+    {
+      "id": "nas-poker",
+      "name": "NAS Poker Extraction",
+      "description": "Hand history extraction from Triton Poker broadcast video",
+      "status": "active",
+      "created": "2026-02-01",
+      "color": "#ff6b35",
+      "viewState": { "zoom": 1.0, "x": 0, "y": 0 },
+      "nodes": [
+        {
+          "id": "nas-video",
+          "label": "Video Source",
+          "type": "Media",
+          "status": "completed",
+          "notes": "Triton Poker $150K NLH 8-Handed Final Table, Jeju II 2025. ~12 hours, tournament content t_02175 to t_21950.",
+          "images": [],
+          "parent": null,
+          "x": -300, "y": 0,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "nas-frames",
+          "label": "Frame Extraction",
+          "type": "Script",
+          "status": "completed",
+          "notes": "5s frames in data/frames_5s/ (8578 frames). Primary source for hand extraction.",
+          "images": [],
+          "parent": null,
+          "x": -100, "y": -100,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "nas-hands",
+          "label": "Hand Histories",
+          "type": "Database",
+          "status": "completed",
+          "notes": "106 hands extracted and validated. Full tournament coverage. SQLite DB + JSON files.",
+          "images": [],
+          "parent": null,
+          "x": 150, "y": 0,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "nas-validator",
+          "label": "Validator",
+          "type": "Script",
+          "status": "completed",
+          "notes": "validate_hands.py — checks card dupes, pot math, stack consistency, blind progression. 0 errors, 95 warnings.",
+          "images": [],
+          "parent": null,
+          "x": 150, "y": 150,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        },
+        {
+          "id": "nas-api",
+          "label": "FastAPI Backend",
+          "type": "API",
+          "status": "completed",
+          "notes": "SQLAlchemy + Pydantic, FTS5 search, import_hands.py for JSON→DB ingestion.",
+          "images": [],
+          "parent": null,
+          "x": 350, "y": -50,
+          "pinned": false,
+          "modifiedAt": "2026-03-19T10:00:00Z"
+        }
+      ],
+      "edges": [
+        { "id": "ne1", "from": "nas-video", "to": "nas-frames", "label": "extracts", "type": "processes" },
+        { "id": "ne2", "from": "nas-frames", "to": "nas-hands", "label": "reads cards", "type": "reads_from" },
+        { "id": "ne3", "from": "nas-hands", "to": "nas-validator", "label": "validates", "type": "validates" },
+        { "id": "ne4", "from": "nas-hands", "to": "nas-api", "label": "imports", "type": "sends_data" }
+      ]
+    }
+  ]
+}
